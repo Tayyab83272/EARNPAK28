@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAKEARN - Daily Earnings</title>
+    
+    <style>
+        /* --- CSS (Styling) - LTR --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif; 
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+            text-align: left;
+            direction: ltr;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #28a745;
+            --accent-color-1: #ffc107;
+            --accent-color-2: #dc3545;
+            --text-dark: #343a3f;
+            --text-light: #ffffff;
+        }
+
+        h1 {
+            font-size: 2em;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--accent-color-1);
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* --- Page 1 & 2 Details Styles --- */
+        .details-section p, .company-info {
+            background-color: #e9f7ef;
+            border-left: 5px solid var(--secondary-color);
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        .company-info {
+            background-color: #fff3cd; 
+            border-left: 5px solid var(--accent-color-1);
+            color: #856404;
+        }
+        .details-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        .details-list ul li {
+            background-color: #e9f7ef;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 3px solid var(--secondary-color);
+            justify-content: flex-start;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        table th, table td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+        table th { background-color: var(--primary-color); color: var(--text-light); width: 30%; }
+
+        /* --- Buttons & Inputs --- */
+        .button-container { text-align: center; margin: 20px 0; }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color-2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+             background-color: #c82333; 
+        }
+        .cta-button:active { background-color: #c82333; transform: translateY(1px); }
+
+        /* --- Deposit Selection (Page 3) --- */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .price-option {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 5px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            border: 2px solid transparent;
+        }
+        .price-option:hover {
+            background-color: #1e7e34;
+        }
+        .price-option.recommended {
+            border: 2px solid var(--accent-color-1);
+            background-color: #1e7e34;
+        }
+        .price-option.selected {
+            border: 3px solid var(--accent-color-2);
+            background-color: #000;
+        }
+        #selectedAmountDisplay {
+            text-align: center;
+            font-size: 1.2em;
+            margin: 10px 0 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* --- Payment Method & Account Details (Shown after selection) --- */
+        #paymentDetailsSection h2 {
+            color: var(--accent-color-2);
+        }
+        .payment-options button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 90%;
+            max-width: 300px;
+            display: block;
+            margin: 10px auto;
+            transition: background-color 0.2s;
+        }
+        .payment-options button:hover {
+            background-color: #0056b3;
+        }
+        .account-details, #verificationForm {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+        .account-details p, .account-details h4 {
+            margin-bottom: 5px;
+        }
+
+        .form-input-group label, .form-input-group input, .form-input-group select {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .form-input-group input, .form-input-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .done-button {
+            background-color: var(--secondary-color);
+            margin-top: 20px;
+        }
+        .done-button:hover {
+            background-color: #1e7e34;
+        }
+
+        /* --- Contact Links Styles (Final Screen) --- */
+        .contact-buttons-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .contact-buttons-container h3 {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        .contact-button {
+            display: flex;
+            width: 100%;
+            max-width: 300px;
+            margin: 8px auto;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s;
+        }
+        .contact-button:hover {
+            opacity: 0.9;
+        }
+        .contact-button img {
+            height: 20px;
+            margin-right: 8px;
+            filter: brightness(0) invert(1); /* Ensure icons are white */
+        }
+        .contact-button.telegram { background-color: #0088cc; }
+        .contact-button.facebook { background-color: #3b5998; }
+        .contact-button.whatsapp { background-color: #25d366; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="page1">
+            <header class="header">
+                <h1>Daily Earnings With EARNPAK 💸</h1>
+            </header>
+
+            <section class="details-section">
+                <p>
+                    PAKEARN ek aisa platform hai jo aapko online kamanay ke behtareen mawaqay faraham karta hai. Hum aapke liye woh sab options latay hain jin ki madad se aap ghar baithay ek maqool raqam kama saktay hain. Hamara maqsad hai ke har shakhs mali taur par mazboot ho. Hum ek saada aur moassar tareeqa-e-kaar ke zariye aapko kamyabi ki raah par gamzan kartay hain. Aaj hi hamaray saath apna kamayi ka safar shuru karein!
+                </p>
+            </section>
+
+            <section class="info-section">
+                <h2>✨ Hamari Tafseelat (Our Details) ✨</h2>
+                <table>
+                    <tr><th>Naam (Name)</th><td>PAKEARN</td></tr>
+                    <tr><th>Type</th><td>Earnings Platform</td></tr>
+                    <tr><th>Owner</th><td>M Tayyab</td></tr>
+                    <tr><th>Editor</th><td>M Tayyab</td></tr>
+                    <tr><th>Company</th><td>Shopify</td></tr>
+                </table>
+            </section>
+
+            <div class="button-container">
+                <button id="startEarningsButton" class="cta-button">
+                    🚀 Start Earnings
+                </button>
+            </div>
+        </div>
+
+        <div id="page2" style="display: none;">
+            <section class="notice-section">
+                <h2>🔔 Important Notice 🔔</h2>
+                <div class="company-info">
+                    <p>
+                        Yeh platform **Shopify** ki taraf se hai, jo ke aalmi satah par ek bohat bada naam hai. 
+                        Shopify ek kamyaab E-commerce company hai jo hazaron karobaron ko taqat deti hai. 
+                        Aap isay yahan dekh saktay hain: 
+                        <a href="https://www.shopify.com" target="_blank">Shopify.com</a>
+                    </p>
+                    <p>
+                        **Yeh Shopify ka ba-zabtah ek hissa hai! (This is an official part of Shopify!)**
+                    </p>
+                </div>
+            </section>
+
+            <section class="details-list">
+                <h3>⭐ Platform Ki Aham Khususiyat (Key Features) ⭐</h3>
+                <ul>
+                    <li>✅ Yeh **Real Or Trusted Platform** hai!</li>
+                    <li>💰 **Investment Lazmi ha (Investment is necessary)**</li>
+                    <li>🎁 Shopify ki taraf se **Gifts** milte hain! Jaise: Watches, shoes, etc.</li>
+                    <li>🎉 Ba-qaidgi se **Lucky Draw** hota hai!</li>
+                    <li>☪️ **Halal ha 💯 percent**</li>
+                    <li>🌍 **Worldwide available** hai! Pakistan, USA, India, Sri Lanka, waghera.</li>
+                </ul>
+            </section>
+
+            <div class="button-container">
+                <button id="nextButton" class="cta-button">
+                    👉 Go to Deposit
+                </button>
+            </div>
+        </div>
+
+
+        <div id="page3" style="display: none;">
+            <header class="header">
+                <h1>Recharge / Deposit Money</h1>
+            </header>
+
+            <section id="depositSelection">
+                <h2>Choose Amount (Rs.)</h2>
+                
+                <div class="price-grid">
+                    <div class="price-option recommended" data-amount="1580">1580 Rs. (Recommended)</div>
+                    <div class="price-option" data-amount="3160">3160 Rs.</div>
+                    <div class="price-option" data-amount="8800">8800 Rs.</div>
+                    <div class="price-option" data-amount="8856">8856 Rs.</div>
+                    <div class="price-option" data-amount="19000">19000 Rs.</div>
+                    <div class="price-option" data-amount="21060">21060 Rs.</div>
+                    <div class="price-option" data-amount="36000">36000 Rs.</div>
+                    <div class="price-option" data-amount="47200">47200 Rs.</div>
+                    <div class="price-option" data-amount="75000">75000 Rs.</div>
+                    <div class="price-option" data-amount="99540">99540 Rs.</div>
+                    <div class="price-option" data-amount="194220">194220 Rs.</div>
+                </div>
+                
+                <div id="selectedAmountDisplay">Please select a deposit amount to continue.</div>
+            </section>
+            
+            <section id="paymentDetailsSection" style="display: none;">
+                <h2>Payment Method</h2>
+                <div class="payment-options button-container">
+                    <button id="methodJazzCash">1. JazzCash</button>
+                    <button id="methodEasyPaisa">2. Easypaisa</button>
+                    <button id="methodUpaisa">3. Upaisa</button>
+                    <button id="methodOtherCountry">4. Other Country</button>
+                </div>
+                
+                <div id="accountDetails" class="account-details" style="display: none;">
+                    <h4>Deposit Account Details:</h4>
+                    <p id="accName"></p>
+                    <p id="accHolder"></p>
+                    <p id="accNumber"></p>
+                    
+                    <hr style="margin: 15px 0;">
+                    
+                    <h4>Confirmation Details:</h4>
+                    <div class="form-input-group">
+                        <label for="tid">Transaction ID (TID):</label>
+                        <input type="text" id="tid" placeholder="Enter JazzCash/Easypaisa TID">
+                    </div>
+                    <div class="form-input-group">
+                        <label for="proof">Payment Proof (Screenshot):</label>
+                        <input type="file" id="proof" accept="image/*">
+                    </div>
+                    
+                    <div class="button-container">
+                        <button id="confirmPayButton" class="cta-button">Confirm Pay</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        
+        <div id="page4" style="display: none;">
+            <header class="header">
+                <h1 style="color: var(--secondary-color);">Your Deposit Is Under Verification ✅</h1>
+            </header>
+            
+            <section id="verificationSection">
+                <h2>Fill This Form</h2>
+                <div id="verificationForm" class="account-details">
+                    <div class="form-input-group">
+                        <label for="vName">Name:</label>
+                        <input type="text" id="vName" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="vWhatsapp">Whatsapp Number:</label>
+                        <input type="tel" id="vWhatsapp" placeholder="e.g. 03xxxxxxxxx" required>
+                    </div>
+                    <div class="form-input-group">
+                        <label for="vGender">Male/Female:</label>
+                        <select id="vGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-container">
+                        <button id="doneButton" class="cta-button done-button">Done ✅</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="finalContactLinks" class="details-list" style="display: none;">
+                <h3 style="color: var(--accent-color-2); margin-top: 30px;">Contact Support for Quick Verification</h3>
+                <div class="contact-buttons-container">
+                    <h3>Let's Start ⭐</h3>
+                    <a id="telegramLink" href="https://t.me/earnpak1" target="_blank" class="contact-button telegram">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+                        Contact On Telegram
+                    </a>
+                    <a id="facebookLink" href="https://www.facebook.com/share/1K3dRvj1jM/" target="_blank" class="contact-button facebook">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook">
+                        Contact On Facebook
+                    </a>
+                    <a href="https://chat.whatsapp.com/Em34zaH3eEpHwcQobY800m?mode=hqrt3" target="_blank" class="contact-button whatsapp">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                        Whatsapp Group (Only Link)
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // --- JavaScript (Functionality) ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const page3 = document.getElementById('page3');
+            const page4 = document.getElementById('page4');
+            
+            const startEarningsButton = document.getElementById('startEarningsButton');
+            const nextButton = document.getElementById('nextButton');
+
+            const depositSelectionSection = document.getElementById('depositSelection');
+            const paymentDetailsSection = document.getElementById('paymentDetailsSection');
+            const priceOptions = document.querySelectorAll('.price-option');
+            const selectedAmountDisplay = document.getElementById('selectedAmountDisplay');
+            let selectedAmount = null;
+
+            const methodJazzCash = document.getElementById('methodJazzCash');
+            const methodEasyPaisa = document.getElementById('methodEasyPaisa');
+            const methodUpaisa = document.getElementById('methodUpaisa');
+            const methodOtherCountry = document.getElementById('methodOtherCountry');
+
+            const accountDetailsDiv = document.getElementById('accountDetails');
+            const accName = document.getElementById('accName');
+            const accHolder = document.getElementById('accHolder');
+            const accNumber = document.getElementById('accNumber');
+            
+            const confirmPayButton = document.getElementById('confirmPayButton');
+            const doneButton = document.getElementById('doneButton');
+            const finalContactLinks = document.getElementById('finalContactLinks');
+            
+            // Payment Confirmation Form Fields
+            const tid = document.getElementById('tid');
+            const proof = document.getElementById('proof');
+            
+            // Verification Form Fields
+            const vName = document.getElementById('vName');
+            const vWhatsapp = document.getElementById('vWhatsapp');
+            const vGender = document.getElementById('vGender');
+            
+            const telegramLink = document.getElementById('telegramLink');
+            const facebookLink = document.getElementById('facebookLink');
+
+            let verificationData = {};
+            
+            // --- Helper Function to switch Pages ---
+            function showPage(pageToShow) {
+                page1.style.display = 'none';
+                page2.style.display = 'none';
+                page3.style.display = 'none';
+                page4.style.display = 'none';
+                pageToShow.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // --- 1. Start Button (Page 1 -> Page 2) ---
+            startEarningsButton.addEventListener('click', function() {
+                showPage(page2);
+            });
+            
+            // --- 2. Next Button (Page 2 -> Page 3: Deposit Selection) ---
+            nextButton.addEventListener('click', function() {
+                showPage(page3);
+                // Reset selected state and hide payment details on new page load
+                priceOptions.forEach(opt => opt.classList.remove('selected'));
+                paymentDetailsSection.style.display = 'none';
+                accountDetailsDiv.style.display = 'none';
+                selectedAmountDisplay.textContent = "Please select a deposit amount to continue.";
+                selectedAmount = null;
+            });
+
+
+            // --- 3. Price Selection on Page 3 (Deposit Selection) ---
+            priceOptions.forEach(option => {
+                option.addEventListener('click',
